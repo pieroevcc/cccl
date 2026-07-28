@@ -97,9 +97,9 @@ class fpemu_unpacked;
 template <typename _Tp>
 inline constexpr bool __fpemu_is_supported_fp_v =
   ::cuda::std::is_same_v<_Tp, double>
-#if defined(__STDCPP_FLOAT64_T__) && (__STDCPP_FLOAT64_T__ == 1)
+#if __STDCPP_FLOAT64_T__ == 1
   || ::cuda::std::is_same_v<_Tp, _Float64>
-#endif // __STDCPP_FLOAT64_T__
+#endif // __STDCPP_FLOAT64_T__ == 1
   ;
 
 //! @brief Primary emulated double-precision floating-point class template
